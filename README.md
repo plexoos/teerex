@@ -84,13 +84,21 @@ uv run marimo edit notebooks/timelines_multi_gpu.py
 ```
 
 The [multi-GPU browser version](https://plexoos.github.io/teerex/timelines_multi_gpu/)
-runs interactively with its bundled timing data. Publishing executes all four
+runs interactively with its bundled timing data. Publishing executes all five
 notebooks and verifies the study evidence before exporting and deploying the site.
 
-The [published gallery](https://plexoos.github.io/teerex/) uses marimo's static
-GitHub Pages card template and lists the three timeline notebooks. Their URLs
-match their filenames: `timelines_single_worker/`, `timelines_multi_worker/`, and
-`timelines_multi_gpu/`. Older `ratio_timelines/` and `mt_timelines/` links redirect
+The [GPU-thread memory notebook](notebooks/timelines_multi_gpu_memory.py) pairs the
+Simphony `82014d2c0` replay with process RSS and per-device GPU memory on the same clock.
+Select any of the 56 runs, zoom into event processing, or inspect memory through teardown.
+The [measurement notes](docs/multi_gpu/MEMORY.md) compare the replay with the archived timings.
+
+```bash
+uv run marimo edit notebooks/timelines_multi_gpu_memory.py
+```
+
+The gallery build creates a card for each timeline notebook and uses its filename
+as the route. The [published gallery](https://plexoos.github.io/teerex/) reflects
+the latest deployment. Older `ratio_timelines/` and `mt_timelines/` links redirect
 to the corresponding notebooks. Simload remains available at `simload/` and is
 tested and exported, but does not appear in the gallery.
 

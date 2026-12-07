@@ -18,6 +18,7 @@ NOTEBOOKS = {
     "timelines_single_worker": "Geant4 CPU/GPU timelines: single worker",
     "timelines_multi_worker": "Geant4 CPU/GPU timelines: multiple workers",
     "timelines_multi_gpu": "Geant4 CPU/GPU timelines: multiple GPUs",
+    "timelines_multi_gpu_memory": "GPU threads · event timings and memory",
 }
 
 # Keep old bookmarks working while canonical routes match notebook filenames.
@@ -35,6 +36,7 @@ def main():
             evidence_name = {
                 "timelines_multi_worker": "multi_worker",
                 "timelines_multi_gpu": "multi_gpu",
+                "timelines_multi_gpu_memory": "multi_gpu_memory",
             }.get(name, "single_worker")
             evidence = ROOT / "data" / evidence_name
             source = Path(temporary) / name
@@ -54,6 +56,9 @@ def main():
                         snapshot.write(evidence / filename, filename)
             elif name == "timelines_single_worker":
                 shutil.copy2(evidence / "events.csv.gz", public)
+            elif name == "timelines_multi_gpu_memory":
+                for filename in ("manifest.json", "runs.csv", "events.csv.gz", "memory.csv.gz", "pfrich-repeats.csv"):
+                    shutil.copy2(evidence / filename, public)
             elif name == "timelines_multi_gpu":
                 for filename in (
                     "manifest.json", "events.csv.gz", "run-summary.csv",

@@ -46,10 +46,11 @@ def test_site_includes_all_notebooks_and_evidence(tmp_path, monkeypatch):
         "timelines_single_worker": "timelines_single_worker",
         "timelines_multi_worker": "timelines_multi_worker",
         "timelines_multi_gpu": "timelines_multi_gpu",
+        "timelines_multi_gpu_memory": "timelines_multi_gpu_memory",
     }
     gallery = GalleryParser()
     gallery.feed(index)
-    assert len(gallery.cards) == 3
+    assert len(gallery.cards) == 4
     for card, name in zip(gallery.cards, list(pages)[1:], strict=True):
         assert f"{name}.py" in card["text"]
         assert card["links"] == [f"./{name}/"]
@@ -63,6 +64,9 @@ def test_site_includes_all_notebooks_and_evidence(tmp_path, monkeypatch):
         "timelines_single_worker": ("single_worker", ("events.csv.gz",)),
         "timelines_multi_worker": ("multi_worker", (
             "events-raw.csv.gz", "run-summary.csv", "summary.csv", "sensitivity.csv",
+        )),
+        "timelines_multi_gpu_memory": ("multi_gpu_memory", (
+            "manifest.json", "runs.csv", "events.csv.gz", "memory.csv.gz", "pfrich-repeats.csv",
         )),
         "timelines_multi_gpu": ("multi_gpu", (
             "manifest.json", "events.csv.gz", "run-summary.csv",
